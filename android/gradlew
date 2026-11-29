@@ -114,6 +114,13 @@ esac
 
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
+# Download the Gradle wrapper jar if it is missing (it is a binary file
+# and cannot be committed through the GitHub API used for this repo).
+if [ ! -s "$CLASSPATH" ]; then
+    mkdir -p "$APP_HOME/gradle/wrapper"
+    curl -fsSL -o "$CLASSPATH" "https://raw.githubusercontent.com/gradle/gradle/v8.3.0/gradle/wrapper/gradle-wrapper.jar" || wget -q -O "$CLASSPATH" "https://raw.githubusercontent.com/gradle/gradle/v8.3.0/gradle/wrapper/gradle-wrapper.jar"
+fi
+
 
 # Determine the Java command to use to start the JVM.
 if [ -n "$JAVA_HOME" ] ; then
